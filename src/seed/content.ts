@@ -43,6 +43,18 @@ export const images = {
 
 export type ImageKey = keyof typeof images
 
+export const dressCode = {
+  blockType: 'text',
+  anchor: 'kladkod',
+  theme: 'ivory',
+  label: 'Klädkod: Mörk kostym',
+  text: [
+    'Kostym: Mörkblå, mörkgrå eller svart kostym, vit skjorta, slips eller fluga',
+    'Klänning eller byxdress: Festfin långklänning eller elegant byxdress.',
+    'Vi ber er vänligen att undvika helvitt, helrött och helsvart på klänning eller byxdress – i övrigt välkomnas alla färger!',
+  ].join('\n\n'),
+}
+
 export const layout = (img: Record<ImageKey, string>) => [
   // The invitation card: sheep, names, the card's text line for line, corner notes
   {
@@ -70,6 +82,11 @@ export const layout = (img: Record<ImageKey, string>) => [
     anchor: 'dagen',
     theme: 'ivory',
     events: [
+      {
+        title: 'Dagen innan',
+        time: 'Fredag 13 augusti',
+        description: 'Avslappnat häng\nmed öl och korv\nKlädsel: sommarfin\nMer info kommer',
+      },
       { title: 'Vigsel', location: 'Förkärla kyrka', description: 'Blekinge', time: 'Klockan 13.00' },
       { title: 'Fest', location: 'Agdatorps gård', description: 'Blekinge\nMer info kommer', time: 'Efter vigseln' },
     ],
@@ -89,9 +106,14 @@ export const layout = (img: Record<ImageKey, string>) => [
     askDietary: true,
     askSong: false,
     askMessage: true,
+    askDayBefore: true,
+    dayBeforeQuestion: 'Kommer du dagen innan, fredag 13 augusti?',
+    dayBeforeNote: 'En mer avslappnad kväll med öl och korv. Klädsel: sommarfin.',
     successMessage: 'Tack för ditt svar! Vi ses den 14 augusti.',
     closedMessage: 'Sista svarsdag har passerat. Hör av dig direkt till oss om något ändrats.',
   },
+  // Dress code, in the couple's words
+  dressCode,
   // Travel: a cream panel on white
   {
     blockType: 'details',

@@ -25,6 +25,20 @@ export const english: Record<string, string> = {
   Blekinge: 'Blekinge',
   'Blekinge\nMer info kommer': 'Blekinge\nMore info to come',
 
+  // The day before
+  'Dagen innan': 'The day before',
+  'Fredag 13 augusti': 'Friday 13 August',
+  'Avslappnat häng\nmed öl och korv\nKlädsel: sommarfin\nMer info kommer':
+    'A relaxed get-together\nwith beer and hot dogs\nDress code: smart summer wear\nMore info to come',
+  'Kommer du dagen innan, fredag 13 augusti?': 'Will you join us the day before, Friday 13 August?',
+  'En mer avslappnad kväll med öl och korv. Klädsel: sommarfin.':
+    'A more relaxed evening with beer and hot dogs. Dress code: smart summer wear.',
+
+  // Dress code
+  'Klädkod: Mörk kostym': 'Dress code: Dark suit',
+  'Kostym: Mörkblå, mörkgrå eller svart kostym, vit skjorta, slips eller fluga\n\nKlänning eller byxdress: Festfin långklänning eller elegant byxdress.\n\nVi ber er vänligen att undvika helvitt, helrött och helsvart på klänning eller byxdress – i övrigt välkomnas alla färger!':
+    'Suit: Navy, dark grey or black suit, white shirt, tie or bow tie\n\nDress or trouser suit: A formal long dress or an elegant trouser suit.\n\nWe kindly ask you to avoid all-white, all-red and all-black dresses and trouser suits – otherwise, every colour is welcome!',
+
   // RSVP page
   'Tack för ditt svar! Vi ses den 14 augusti.': 'Thank you for your reply! See you on 14 August.',
   'Sista svarsdag har passerat. Hör av dig direkt till oss om något ändrats.':

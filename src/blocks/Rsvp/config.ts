@@ -36,6 +36,38 @@ export const Rsvp: Block = {
       ],
     },
     {
+      type: 'collapsible',
+      label: 'The day before',
+      admin: { initCollapsed: false },
+      fields: [
+        {
+          name: 'askDayBefore',
+          type: 'checkbox',
+          defaultValue: false,
+          label: 'Ask about the day before',
+          admin: { description: 'Adds a yes/no question to the form. The answer shows in the RSVP list, the export and the emails.' },
+        },
+        {
+          name: 'dayBeforeQuestion',
+          type: 'text',
+          localized: true,
+          admin: {
+            description: 'e.g. "Kommer du dagen innan, fredag 13 augusti?" Empty shows "Kommer du dagen innan?"',
+            condition: (_, siblingData) => Boolean(siblingData?.askDayBefore),
+          },
+        },
+        {
+          name: 'dayBeforeNote',
+          type: 'textarea',
+          localized: true,
+          admin: {
+            description: 'Short text under the question, e.g. what the evening is and the dress code. Line breaks are kept.',
+            condition: (_, siblingData) => Boolean(siblingData?.askDayBefore),
+          },
+        },
+      ],
+    },
+    {
       name: 'successMessage',
       type: 'textarea', localized: true,
       defaultValue: 'Tack! Vi har tagit emot ditt svar.',

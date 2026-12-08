@@ -18,6 +18,7 @@ const summary = (doc: Rsvp) =>
       ['Name', doc.name],
       ['Email', doc.email],
       ['Attending', doc.attending === 'yes' ? 'Yes' : 'No'],
+      ['Day before', doc.dayBefore ? (doc.dayBefore === 'yes' ? 'Yes' : 'No') : undefined],
       ['Party size', doc.partySize ?? 1],
       ['Guest names', doc.guestNames],
       ['Dietary', doc.dietary],
@@ -69,6 +70,7 @@ export const sendRsvpEmails: CollectionAfterChangeHook<Rsvp> = async ({ doc, ope
     const confirmation = rsvpConfirmation(locale, {
       name: doc.name,
       attending: doc.attending === 'yes',
+      dayBefore: doc.dayBefore === 'yes',
       couple,
       date,
       contact: settings.contactEmail,

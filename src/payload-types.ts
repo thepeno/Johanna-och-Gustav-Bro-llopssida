@@ -487,6 +487,18 @@ export interface RsvpBlock {
   askDietary?: boolean | null;
   askSong?: boolean | null;
   askMessage?: boolean | null;
+  /**
+   * Adds a yes/no question to the form. The answer shows in the RSVP list, the export and the emails.
+   */
+  askDayBefore?: boolean | null;
+  /**
+   * e.g. "Kommer du dagen innan, fredag 13 augusti?" Empty shows "Kommer du dagen innan?"
+   */
+  dayBeforeQuestion?: string | null;
+  /**
+   * Short text under the question, e.g. what the evening is and the dress code. Line breaks are kept.
+   */
+  dayBeforeNote?: string | null;
   successMessage?: string | null;
   closedMessage?: string | null;
   id?: string | null;
@@ -562,7 +574,7 @@ export interface TextBlock {
    */
   label?: string | null;
   /**
-   * Shown in large type
+   * An empty line starts a new paragraph
    */
   text: string;
   /**
@@ -591,6 +603,10 @@ export interface Rsvp {
   email: string;
   attending: 'yes' | 'no';
   partySize?: number | null;
+  /**
+   * Only asked when the RSVP form has "Ask about the day before" switched on
+   */
+  dayBefore?: ('yes' | 'no') | null;
   /**
    * Names of everyone covered by this reply
    */
@@ -870,6 +886,9 @@ export interface RsvpBlockSelect<T extends boolean = true> {
   askDietary?: T;
   askSong?: T;
   askMessage?: T;
+  askDayBefore?: T;
+  dayBeforeQuestion?: T;
+  dayBeforeNote?: T;
   successMessage?: T;
   closedMessage?: T;
   id?: T;
@@ -920,6 +939,7 @@ export interface RsvpsSelect<T extends boolean = true> {
   email?: T;
   attending?: T;
   partySize?: T;
+  dayBefore?: T;
   guestNames?: T;
   dietary?: T;
   song?: T;

@@ -25,6 +25,8 @@ One lesson per entry. Update entries instead of duplicating them.
 - **Vercel Blob is switched on by its token.** `vercelBlobStorage({ enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN) })`, so local dev keeps writing to `media/`. Files are still served through `/api/media/file/…`, so stored URLs and `images.localPatterns` don't change. Photos uploaded before Blob existed have to be copied once (`src/seed/upload-media-to-blob.ts`).
 - **The share image and icons sit outside the guest gate.** The proxy matcher skips `opengraph-image`, `icon` and `apple-icon`; otherwise WhatsApp would get the password page's HTML instead of the image. They're generated at build (`share-card.tsx` reads Site settings once; if the database is unreachable they fall back to "Gustav + Johanna").
 
+- **Content changes on the live site go through small, re-runnable scripts.** `src/seed/apply-copy.ts` and `src/seed/apply-day-before.ts` change only what they name (matched by title or anchor) and write English for exactly those items, reading the page with `fallbackLocale: false` so they never copy Swedish into the English fields. Run `src/seed/backup.ts` first, and deploy the code before a script that uses new fields.
+
 ## Open items
 
 - Replace placeholder images with real photos (upload in /admin → Media, then swap in the blocks).

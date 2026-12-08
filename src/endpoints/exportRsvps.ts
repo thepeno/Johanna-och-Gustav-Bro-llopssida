@@ -20,6 +20,7 @@ export const exportRsvps: PayloadHandler = async (req) => {
     { header: 'E-post', key: 'email', width: 30 },
     { header: 'Kommer', key: 'attending', width: 12 },
     { header: 'Antal', key: 'partySize', width: 8 },
+    { header: 'Dagen innan', key: 'dayBefore', width: 12 },
     { header: 'Gäster', key: 'guestNames', width: 36 },
     { header: 'Kost / allergier', key: 'dietary', width: 30 },
     { header: 'Låtönskan', key: 'song', width: 26 },
@@ -32,6 +33,7 @@ export const exportRsvps: PayloadHandler = async (req) => {
       ...r,
       attending: r.attending === 'yes' ? 'Ja' : 'Nej',
       partySize: r.attending === 'yes' ? (r.partySize ?? 1) : 0,
+      dayBefore: r.dayBefore === 'yes' ? 'Ja' : r.dayBefore === 'no' ? 'Nej' : '',
       createdAt: new Date(r.createdAt),
     })
   }
@@ -39,7 +41,7 @@ export const exportRsvps: PayloadHandler = async (req) => {
   const header = sheet.getRow(1)
   header.font = { bold: true }
   sheet.views = [{ state: 'frozen', ySplit: 1 }]
-  sheet.autoFilter = { from: 'A1', to: 'I1' }
+  sheet.autoFilter = { from: 'A1', to: 'J1' }
   sheet.getColumn('createdAt').numFmt = 'yyyy-mm-dd hh:mm'
   sheet.eachRow((row) => (row.alignment = { vertical: 'top', wrapText: true }))
 
@@ -47,6 +49,9 @@ export const exportRsvps: PayloadHandler = async (req) => {
   sheet.addRow({})
   const sum = sheet.addRow({ name: 'Totalt antal gäster', partySize: total })
   sum.font = { bold: true }
+  // Same party size as for the wedding: the form asks once per reply
+  const dayBefore = docs.filter((r) => r.dayBefore === 'yes').reduce((n, r) => n + (r.partySize ?? 1), 0)
+  if (docs.some((r) => r.dayBefore)) sheet.addRow({ name: 'Antal dagen innan', dayBefore }).font = { bold: true }
 
   const buffer = await workbook.xlsx.writeBuffer()
   const date = new Date().toISOString().slice(0, 10)

@@ -23,6 +23,7 @@ const schema = z.object({
   name: z.string().trim().min(2).max(120),
   email: z.email().trim().max(200),
   attending: z.enum(['yes', 'no']),
+  dayBefore: z.enum(['yes', 'no']).optional(),
   partySize: z.coerce.number().int().min(1).max(10).default(1),
   guestNames: z.string().trim().max(1000).optional(),
   dietary: z.string().trim().max(1000).optional(),
@@ -63,6 +64,9 @@ export async function submitRsvp(_prev: RsvpState, formData: FormData): Promise<
   const page = await getHomePage()
   const block = page?.layout.find((b) => b.blockType === 'rsvp')
   if (!block || !rsvpIsOpen(block.deadline)) return { status: 'error', message: ui.closed, values }
+  if (block.askDayBefore && !data.dayBefore) {
+    return { status: 'error', message: ui.dayBeforeMissing, fieldErrors: { dayBefore: [ui.dayBeforeRequired] }, values }
+  }
   const maxParty = block.maxPartySize ?? 2
   const partySize = data.attending === 'yes' ? Math.min(data.partySize, maxParty) : 1
 
@@ -77,6 +81,7 @@ export async function submitRsvp(_prev: RsvpState, formData: FormData): Promise<
         name: data.name,
         email: data.email,
         attending: data.attending,
+        dayBefore: block.askDayBefore ? data.dayBefore : undefined,
         partySize,
         guestNames: partySize > 1 ? data.guestNames : undefined,
         dietary: block.askDietary ? data.dietary : undefined,

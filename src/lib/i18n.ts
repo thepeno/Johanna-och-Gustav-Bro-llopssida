@@ -22,6 +22,11 @@ export const ui = {
     genericError: 'Något gick fel. Försök igen om en stund.',
     tooMany: 'För många försök. Vänta några minuter.',
     closed: 'Svarstiden har gått ut.',
+    dayBefore: 'Kommer du dagen innan?',
+    dayBeforeYes: 'Ja, gärna',
+    dayBeforeNo: 'Nej, tyvärr',
+    dayBeforeRequired: 'Svara ja eller nej.',
+    dayBeforeMissing: 'Svara på om du kommer dagen innan.',
     mapLink: 'Visa på karta',
     daysLeft: 'kvar',
     gateIntro: 'Skriv lösenordet från inbjudan för att se sidan.',
@@ -52,6 +57,11 @@ export const ui = {
     genericError: 'Something went wrong. Please try again shortly.',
     tooMany: 'Too many attempts. Please wait a few minutes.',
     closed: 'Replies are closed.',
+    dayBefore: 'Will you join us the day before?',
+    dayBeforeYes: 'Yes, gladly',
+    dayBeforeNo: "No, I can't",
+    dayBeforeRequired: 'Please answer yes or no.',
+    dayBeforeMissing: 'Please let us know if you’ll join us the day before.',
     mapLink: 'Open map',
     daysLeft: 'to go',
     gateIntro: 'Enter the password from your invitation to see the page.',
@@ -71,9 +81,17 @@ const asLocale = (locale?: string | null): Locale => (locale && locale in ui ? l
 export const t = (locale?: string | null): Ui => ui[asLocale(locale)]
 
 // Confirmation sent to the guest right after they reply (plain text).
-type RsvpEmailVars = { name: string; attending: boolean; couple: string; date: string; contact?: string | null }
+type RsvpEmailVars = {
+  name: string
+  attending: boolean
+  /** Also coming the day before (only set when the form asked) */
+  dayBefore?: boolean
+  couple: string
+  date: string
+  contact?: string | null
+}
 const rsvpEmail: Record<Locale, (v: RsvpEmailVars) => { subject: string; text: string }> = {
-  'sv-SE': ({ name, attending, couple, date, contact }) => ({
+  'sv-SE': ({ name, attending, dayBefore, couple, date, contact }) => ({
     subject: `Tack för ditt svar – ${couple}`,
     text: [
       `Hej ${name}!`,
@@ -81,6 +99,7 @@ const rsvpEmail: Record<Locale, (v: RsvpEmailVars) => { subject: string; text: s
       attending
         ? `Vad roligt att du kommer! Vi ses ${date}.`
         : `Tack för att du hörde av dig. Vi kommer att sakna dig ${date}.`,
+      ...(dayBefore ? ['Och så ses vi redan dagen innan!'] : []),
       '',
       contact ? `Behöver du ändra något? Mejla oss på ${contact}.` : 'Behöver du ändra något? Svara på det här mejlet.',
       '',
@@ -88,7 +107,7 @@ const rsvpEmail: Record<Locale, (v: RsvpEmailVars) => { subject: string; text: s
       couple,
     ].join('\n'),
   }),
-  'en-GB': ({ name, attending, couple, date, contact }) => ({
+  'en-GB': ({ name, attending, dayBefore, couple, date, contact }) => ({
     subject: `Thank you for your reply – ${couple}`,
     text: [
       `Hi ${name}!`,
@@ -96,6 +115,7 @@ const rsvpEmail: Record<Locale, (v: RsvpEmailVars) => { subject: string; text: s
       attending
         ? `We're so glad you can make it! See you on ${date}.`
         : `Thank you for letting us know. We'll miss you on ${date}.`,
+      ...(dayBefore ? ['And we’ll see you the day before, too!'] : []),
       '',
       contact ? `Need to change anything? Email us at ${contact}.` : 'Need to change anything? Just reply to this email.',
       '',

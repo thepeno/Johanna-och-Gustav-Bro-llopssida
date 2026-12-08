@@ -12,6 +12,8 @@ type Props = {
   askDietary: boolean
   askSong: boolean
   askMessage: boolean
+  /** Ask about the day before, with the editors' question and note */
+  dayBefore?: { question: string; note?: string | null }
 }
 
 // A line to write on, as on a card: no box, just a pencil rule that darkens while you write.
@@ -48,12 +50,40 @@ function Field({
   )
 }
 
-export function RsvpForm({ ui, maxPartySize, askDietary, askSong, askMessage }: Props) {
+// A yes/no answer: both the same graphite, the chosen one underlined in pencil
+function Choice({
+  name,
+  value,
+  checked,
+  onChange,
+  children,
+}: {
+  name: string
+  value: string
+  checked: boolean
+  onChange: () => void
+  children: React.ReactNode
+}) {
+  return (
+    <label
+      className={cn(
+        'inline-flex min-h-12 cursor-pointer items-center text-[1.1em] decoration-[1.5px] underline-offset-[0.35em] transition-colors has-[:focus-visible]:outline-[1.5px] has-[:focus-visible]:outline-offset-[0.5em] has-[:focus-visible]:outline-dashed',
+        checked ? 'text-(--fg) underline' : 'text-(--fg) hover:underline',
+      )}
+    >
+      <input type="radio" name={name} value={value} className="sr-only" checked={checked} onChange={onChange} />
+      {children}
+    </label>
+  )
+}
+
+export function RsvpForm({ ui, maxPartySize, askDietary, askSong, askMessage, dayBefore }: Props) {
   const [state, action, pending] = useActionState<RsvpState, FormData>(submitRsvp, {
     status: 'idle',
   })
   const [attending, setAttending] = useState<'yes' | 'no'>('yes')
   const [partySize, setPartySize] = useState(1)
+  const [dayBeforeAnswer, setDayBeforeAnswer] = useState<'yes' | 'no' | null>(null)
   const errors = state.status === 'error' ? state.fieldErrors : undefined
   // React clears the form after every submit; on an error we refill it from what was sent
   const values = state.status === 'error' ? state.values : undefined
@@ -77,29 +107,44 @@ export function RsvpForm({ ui, maxPartySize, askDietary, askSong, askMessage }: 
 
       <fieldset>
         <legend className="label mb-4 text-(--fg)">{ui.attending}</legend>
-        {/* Both answers are the same graphite; the chosen one is underlined in pencil */}
         <div className="flex flex-wrap gap-x-12 gap-y-3">
           {(['yes', 'no'] as const).map((value) => (
-            <label
-              key={value}
-              className={cn(
-                'inline-flex min-h-12 cursor-pointer items-center text-[1.1em] decoration-[1.5px] underline-offset-[0.35em] transition-colors has-[:focus-visible]:outline-[1.5px] has-[:focus-visible]:outline-offset-[0.5em] has-[:focus-visible]:outline-dashed',
-                attending === value ? 'text-(--fg) underline' : 'text-(--fg) hover:underline',
-              )}
-            >
-              <input
-                type="radio"
-                name="attending"
-                value={value}
-                className="sr-only"
-                checked={attending === value}
-                onChange={() => setAttending(value)}
-              />
+            <Choice key={value} name="attending" value={value} checked={attending === value} onChange={() => setAttending(value)}>
               {value === 'yes' ? ui.yes : ui.no}
-            </label>
+            </Choice>
           ))}
         </div>
       </fieldset>
+
+      {/* Asked whatever the answer above: someone who misses the wedding may still come the day before */}
+      {dayBefore && (
+        <fieldset aria-describedby={dayBefore.note ? 'dayBefore-note' : undefined}>
+          <legend className="label mb-2 text-(--fg)">{dayBefore.question}</legend>
+          {dayBefore.note && (
+            <p id="dayBefore-note" className="mb-4 whitespace-pre-line">
+              {dayBefore.note}
+            </p>
+          )}
+          <div className="flex flex-wrap gap-x-12 gap-y-3">
+            {(['yes', 'no'] as const).map((value) => (
+              <Choice
+                key={value}
+                name="dayBefore"
+                value={value}
+                checked={dayBeforeAnswer === value}
+                onChange={() => setDayBeforeAnswer(value)}
+              >
+                {value === 'yes' ? ui.dayBeforeYes : ui.dayBeforeNo}
+              </Choice>
+            ))}
+          </div>
+          {errors?.dayBefore && (
+            <p className="label text-error" role="alert">
+              {errors.dayBefore[0]}
+            </p>
+          )}
+        </fieldset>
+      )}
 
       <div className="grid gap-9 sm:grid-cols-2 sm:gap-x-12">
         <Field label={ui.name} name="name" error={errors?.name}>
