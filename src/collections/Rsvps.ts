@@ -11,7 +11,7 @@ export const Rsvps: CollectionConfig = {
   admin: {
     group: 'Guests',
     useAsTitle: 'name',
-    defaultColumns: ['name', 'attending', 'partySize', 'email', 'language', 'createdAt'],
+    defaultColumns: ['name', 'attending', 'dayBefore', 'partySize', 'email', 'language', 'createdAt'],
     listSearchableFields: ['name', 'email', 'guestNames'],
     components: { beforeListTable: ['@/components/admin/ExportRsvpsButton#ExportRsvpsButton'] },
   },
@@ -56,6 +56,16 @@ export const Rsvps: CollectionConfig = {
         },
         { name: 'partySize', type: 'number', min: 1, defaultValue: 1, admin: { width: '50%' } },
       ],
+    },
+    {
+      name: 'dayBefore',
+      type: 'select',
+      label: 'The day before',
+      options: [
+        { label: 'Kommer', value: 'yes' },
+        { label: 'Kommer inte', value: 'no' },
+      ],
+      admin: { description: 'Only asked when the RSVP form has "Ask about the day before" switched on' },
     },
     { name: 'guestNames', type: 'textarea', admin: { description: 'Names of everyone covered by this reply' } },
     { name: 'dietary', type: 'textarea', label: 'Dietary requirements / allergies' },

@@ -31,6 +31,7 @@ export function RsvpBlockComponent({ block, settings, standalone }: { block: Rsv
               askDietary={block.askDietary ?? true}
               askSong={block.askSong ?? true}
               askMessage={block.askMessage ?? true}
+              dayBefore={block.askDayBefore ? { question: block.dayBeforeQuestion || ui.dayBefore, note: block.dayBeforeNote } : undefined}
             />
           ) : (
             <p className="statement text-center">{block.closedMessage || ui.closed}</p>

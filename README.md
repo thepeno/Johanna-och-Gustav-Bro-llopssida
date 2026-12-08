@@ -39,9 +39,9 @@ Every block has an **anchor** (its `#hash`), an optional **nav label** (empty = 
 | Schedule | Parts of the day side by side (Vigsel / Fest) | optional heading, events with title, place, address and time, optional button |
 | Details | Practical info cards | venue, travel, accommodation, dress code, gifts… each with optional image and link |
 | Gallery | Masonry photo grid | images with captions |
-| RSVP form | Reply form, shown on its own page at `/osa` (buttons and menu links whose anchor is this block's anchor go there) | deadline (form closes after that day), max party size, toggles for dietary / song / message, success and closed messages |
+| RSVP form | Reply form, shown on its own page at `/osa` (buttons and menu links whose anchor is this block's anchor go there) | deadline (form closes after that day), max party size, toggles for dietary / song / message, an optional yes/no question about the day before (with its own question and note text), success and closed messages |
 | FAQ | Accordion | question + rich-text answer |
-| Text | A statement in large type (the gift note) | small-caps label, text, optional button |
+| Text | A short note: the dress code, the gift note | label, text (an empty line starts a new paragraph), optional button |
 
 Add, remove and reorder blocks freely in the admin; the frontend renders whatever is in `layout`. To add a new block type: create `src/blocks/<Name>/config.ts` and `Component.tsx`, register both in `src/collections/Pages.ts` and `src/blocks/RenderBlocks.tsx`, then run `npm run generate:types`.
 

@@ -9,7 +9,7 @@ export const Text: Block = {
   fields: [
     ...sectionFields,
     { name: 'label', type: 'text', localized: true, admin: { description: 'Heading above the text, e.g. "Önskelista"' } },
-    { name: 'text', type: 'textarea', localized: true, required: true, admin: { description: 'Shown in large type' } },
+    { name: 'text', type: 'textarea', localized: true, required: true, admin: { description: 'An empty line starts a new paragraph' } },
     {
       type: 'row',
       fields: [

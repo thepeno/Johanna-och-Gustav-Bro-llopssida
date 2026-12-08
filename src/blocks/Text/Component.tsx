@@ -9,7 +9,18 @@ export function TextBlockComponent({ block }: { block: TextBlock }) {
     <Section anchor={block.anchor} theme={block.theme}>
       <div className="mx-auto flex max-w-[26rem] flex-col items-center">
         {block.label && <h2 className="statement text-center">{block.label}</h2>}
-        <p className={block.label ? 'mt-8' : undefined}>{block.text}</p>
+        {/* An empty line starts a new paragraph; single line breaks are kept */}
+        <div className={block.label ? 'mt-8' : undefined}>
+          {block.text
+            .split(/\n\s*\n/)
+            .map((p) => p.trim())
+            .filter(Boolean)
+            .map((p, i) => (
+              <p key={i} className="mt-[1em] whitespace-pre-line first:mt-0">
+                {p}
+              </p>
+            ))}
+        </div>
         {block.linkLabel && block.linkUrl && (
           <Button
             href={block.linkUrl}
