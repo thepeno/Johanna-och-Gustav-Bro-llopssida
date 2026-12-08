@@ -27,6 +27,12 @@ export const ui = {
     dayBeforeNo: 'Nej, tyvärr',
     dayBeforeRequired: 'Svara ja eller nej.',
     dayBeforeMissing: 'Svara på om du kommer dagen innan.',
+    hello: 'Hej',
+    dayBeforeThanksYes: 'Vad roligt! Vi ses dagen innan.',
+    dayBeforeThanksNo: 'Tack för att du svarade!',
+    dayBeforeAnswered: 'Ditt svar:',
+    dayBeforeChange: 'Ändrat dig? Välj igen.',
+    dayBeforeBadLink: 'Länken fungerar inte. Kontrollera att hela länken från mejlet kom med.',
     mapLink: 'Visa på karta',
     daysLeft: 'kvar',
     gateIntro: 'Skriv lösenordet från inbjudan för att se sidan.',
@@ -62,6 +68,12 @@ export const ui = {
     dayBeforeNo: "No, I can't",
     dayBeforeRequired: 'Please answer yes or no.',
     dayBeforeMissing: 'Please let us know if you’ll join us the day before.',
+    hello: 'Hi',
+    dayBeforeThanksYes: 'Wonderful! See you the day before.',
+    dayBeforeThanksNo: 'Thank you for letting us know!',
+    dayBeforeAnswered: 'Your answer:',
+    dayBeforeChange: 'Changed your mind? Just pick again.',
+    dayBeforeBadLink: 'This link doesn’t work. Check that the whole link from the email came through.',
     mapLink: 'Open map',
     daysLeft: 'to go',
     gateIntro: 'Enter the password from your invitation to see the page.',
@@ -127,3 +139,41 @@ const rsvpEmail: Record<Locale, (v: RsvpEmailVars) => { subject: string; text: s
 
 export const rsvpConfirmation = (locale: string | null | undefined, vars: RsvpEmailVars) =>
   rsvpEmail[asLocale(locale)](vars)
+
+// Sent once to guests who replied before the form asked about the day before.
+type DayBeforeInviteVars = { name: string; question: string; note?: string | null; link: string; couple: string }
+const dayBeforeEmail: Record<Locale, (v: DayBeforeInviteVars) => { subject: string; text: string }> = {
+  'sv-SE': ({ name, question, note, link, couple }) => ({
+    subject: `Kommer du dagen innan? – ${couple}`,
+    text: [
+      `Hej ${name}!`,
+      '',
+      'Tack för ditt svar på inbjudan! Nu bjuder vi också in till kvällen innan bröllopet.',
+      ...(note ? ['', note] : []),
+      '',
+      `${question} Svara med ett klick här:`,
+      link,
+      '',
+      'Varma hälsningar,',
+      couple,
+    ].join('\n'),
+  }),
+  'en-GB': ({ name, question, note, link, couple }) => ({
+    subject: `Will you join us the day before? – ${couple}`,
+    text: [
+      `Hi ${name}!`,
+      '',
+      'Thank you for replying to our invitation! We’re now also inviting you to the evening before the wedding.',
+      ...(note ? ['', note] : []),
+      '',
+      `${question} Answer with one click here:`,
+      link,
+      '',
+      'With love,',
+      couple,
+    ].join('\n'),
+  }),
+}
+
+export const dayBeforeInvite = (locale: string | null | undefined, vars: DayBeforeInviteVars) =>
+  dayBeforeEmail[asLocale(locale)](vars)

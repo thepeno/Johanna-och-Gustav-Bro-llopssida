@@ -608,6 +608,10 @@ export interface Rsvp {
    */
   dayBefore?: ('yes' | 'no') | null;
   /**
+   * When the "Will you come the day before?" email went out. Nobody is emailed twice.
+   */
+  dayBeforeAskedAt?: string | null;
+  /**
    * Names of everyone covered by this reply
    */
   guestNames?: string | null;
@@ -940,6 +944,7 @@ export interface RsvpsSelect<T extends boolean = true> {
   attending?: T;
   partySize?: T;
   dayBefore?: T;
+  dayBeforeAskedAt?: T;
   guestNames?: T;
   dietary?: T;
   song?: T;

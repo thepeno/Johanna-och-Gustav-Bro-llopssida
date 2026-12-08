@@ -15,7 +15,8 @@ export const gateEnabled = () => Boolean(process.env.GUEST_PASSWORD) || process.
 
 const encoder = new TextEncoder()
 
-async function sign(message: string) {
+/** HMAC-SHA256 of `scope:message` keyed with PAYLOAD_SECRET, as hex. The scope keeps tokens for different uses apart. */
+export async function sign(message: string, scope = 'guest') {
   const key = await crypto.subtle.importKey(
     'raw',
     encoder.encode(process.env.PAYLOAD_SECRET ?? ''),
@@ -23,11 +24,11 @@ async function sign(message: string) {
     false,
     ['sign'],
   )
-  const sig = await crypto.subtle.sign('HMAC', key, encoder.encode(`guest:${message}`))
+  const sig = await crypto.subtle.sign('HMAC', key, encoder.encode(`${scope}:${message}`))
   return Array.from(new Uint8Array(sig), (b) => b.toString(16).padStart(2, '0')).join('')
 }
 
-const sameString = (a: string, b: string) => {
+export const sameString = (a: string, b: string) => {
   if (a.length !== b.length) return false
   let diff = 0
   for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i)
