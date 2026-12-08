@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { exportRsvps } from '@/endpoints/exportRsvps'
+import { dayBeforeInvite } from '@/endpoints/dayBeforeInvite'
 import { sendRsvpEmails } from '@/hooks/rsvpEmails'
 
 // Guest replies. Guests never talk to this collection directly: the public form
@@ -13,9 +14,15 @@ export const Rsvps: CollectionConfig = {
     useAsTitle: 'name',
     defaultColumns: ['name', 'attending', 'dayBefore', 'partySize', 'email', 'language', 'createdAt'],
     listSearchableFields: ['name', 'email', 'guestNames'],
-    components: { beforeListTable: ['@/components/admin/ExportRsvpsButton#ExportRsvpsButton'] },
+    components: {
+      beforeListTable: ['@/components/admin/ExportRsvpsButton#ExportRsvpsButton', '@/components/admin/DayBeforeInviteButton#DayBeforeInviteButton'],
+    },
   },
-  endpoints: [{ path: '/export', method: 'get', handler: exportRsvps }],
+  endpoints: [
+    { path: '/export', method: 'get', handler: exportRsvps },
+    { path: '/day-before-invite', method: 'get', handler: dayBeforeInvite },
+    { path: '/day-before-invite', method: 'post', handler: dayBeforeInvite },
+  ],
   hooks: { afterChange: [sendRsvpEmails] },
   access: {
     read: ({ req }) => Boolean(req.user),
@@ -66,6 +73,17 @@ export const Rsvps: CollectionConfig = {
         { label: 'Kommer inte', value: 'no' },
       ],
       admin: { description: 'Only asked when the RSVP form has "Ask about the day before" switched on' },
+    },
+    {
+      name: 'dayBeforeAskedAt',
+      type: 'date',
+      label: 'Asked about the day before',
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        date: { pickerAppearance: 'dayAndTime' },
+        description: 'When the "Will you come the day before?" email went out. Nobody is emailed twice.',
+      },
     },
     { name: 'guestNames', type: 'textarea', admin: { description: 'Names of everyone covered by this reply' } },
     { name: 'dietary', type: 'textarea', label: 'Dietary requirements / allergies' },

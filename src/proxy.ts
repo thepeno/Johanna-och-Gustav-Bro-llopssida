@@ -12,6 +12,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except Payload, Next internals and files with an extension (favicon, images…)
-  matcher: ['/((?!admin|api|_next/|guest-login|opengraph-image|apple-icon|icon|.*\\.[a-zA-Z0-9]+$).*)'],
+  // Everything except Payload, the signed day-before link (its token is its own key), Next internals and files with an extension (favicon, images…)
+  matcher: ['/((?!admin|api|_next/|guest-login|dagen-innan|opengraph-image|apple-icon|icon|.*\\.[a-zA-Z0-9]+$).*)'],
 }
